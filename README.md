@@ -6,7 +6,7 @@ KotlinHero 的个人主页 —— 一份「工程师档案」风格的单页站�
 Vite + React + TypeScript + Tailwind CSS，没有 UI 组件库、没有外部图片、没有运行时依赖。
 
 - 线上地址：<https://kotlinhero.tech/>
-- 仓库：<https://github.com/KotlinHero/kotlinhero-home>
+- 仓库：<https://github.com/KotlinHero/kotlinhero-home>（私有）
 
 ## 预览
 
@@ -105,21 +105,22 @@ pnpm lint
 
 ### 自动发布
 
-`main` 受分支保护：变更通过 PR 合并后自动上线（也可在 Actions 页面手动 `workflow_dispatch`）：
+仓库是私有的，变更走 PR；合并进 `main` 后自动上线（也可在 Actions 页面手动 `workflow_dispatch`）：
 
 1. PR 上跑 `build` 检查：安装依赖、`pnpm lint`、`pnpm build`，并把 `dist/` 存成 artifact；
-2. 合并进 `main` 后 `deploy` job 取出 artifact，打成 tar.gz，通过 SSH 发给服务器上的受限账号 `deployer`；
+2. 合并进 `main` 后 `deploy` job 先校验该提交来自已合并的 PR，再取出 artifact 打包，通过 SSH 发给服务器上的受限账号 `deployer`；
 3. 服务器端是 OpenSSH 强制命令 `/opt/kotlinhero-home/ci-deploy.sh`：只接收压缩包、解压到 `/opt/kotlinhero-home/dist`、清掉已不再引用的旧 hash 资源，不提供交互 shell；
 4. 最后对 `https://kotlinhero.tech/` 做健康检查。
 
-### 分支保护
+### 发布守卫（私有仓库）
 
-`main` 上开启了分支保护（管理员同样适用）：
+GitHub Free 的私有仓库不支持分支保护 / Rulesets（API 返回 403），所以用发布前的校验代替原生保护：
 
-- 只能通过 PR 合并，直接 `git push origin main` 会被 GitHub 拒绝；
-- 必需检查 `build` 通过才能合并，且 PR 分支必须与 `main` 同步；
-- 禁止 force push，禁止删除分支；
-- `deploy` 只在 `main` 推送（PR 合并）或手动触发时运行，PR 不会部署到线上。
+- `deploy` 只在 `main` 上运行，PR 不会部署到线上；
+- push 触发的发布，会用 GitHub API 检查提交关联的 PR；不是通过 PR 合并的提交直接失败，不会覆盖线上；
+- 应急手动 `workflow_dispatch` 可绕过该检查（仍只允许 main）。
+
+如果以后升级到 GitHub Pro 或把仓库改回 public，可以恢复原生分支保护：必须 PR、必需 `build` 检查、禁止 force push 和删除分支。
 
 仓库需要这四个 Actions secret（已配置，值不落库）：`SSH_HOST`、`SSH_USER`、`SSH_PRIVATE_KEY`、`SSH_KNOWN_HOSTS`。私钥对应的公钥在服务器 `/home/deployer/.ssh/authorized_keys`，并用 `restrict,command=...` 限制了可用操作。
 
