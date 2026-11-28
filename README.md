@@ -1,7 +1,12 @@
 # kotlinhero-home
 
+[![Deploy to VPS](https://github.com/KotlinHero/kotlinhero-home/actions/workflows/deploy.yml/badge.svg)](https://github.com/KotlinHero/kotlinhero-home/actions/workflows/deploy.yml)
+
 KotlinHero 的个人主页 —— 一份「工程师档案」风格的单页站点：纸面与墨色、超大姓名、编号索引。
-手写 Vite + React + TypeScript，没有 UI 库、没有外部图片、没有运行时依赖。
+Vite + React + TypeScript + Tailwind CSS，没有 UI 组件库、没有外部图片、没有运行时依赖。
+
+- 线上地址：<https://kotlinhero.tech/>
+- 仓库：<https://github.com/KotlinHero/kotlinhero-home>
 
 ## 预览
 
@@ -40,7 +45,7 @@ KotlinHero 的个人主页 —— 一份「工程师档案」风格的单页站�
 | 语言 | TypeScript 7（strict） |
 | 样式 | Tailwind CSS v4（CSS-first 配置，`@theme` 定义 token） |
 | Lint | Oxlint（Vite 模板自带） |
-| 部署 | GitHub Actions → GitHub Pages |
+| CI/CD | GitHub Actions：push `main` → 构建 → 受限 SSH 发布到 VPS |
 
 ## 本地开发
 
@@ -85,7 +90,7 @@ pnpm lint
 - **自我介绍、链接、统计数字** → `src/data/profile.ts`
 - **加项目** → 往 `src/data/projects.ts` 的数组里加一项，`category` 决定它出现在哪个筛选标签下
 - **加 Skill** → `src/data/skills.ts`，分组顺序即页面顺序
-- **配色 / 字号 / 间距** → `src/index.css` 顶部的 CSS 变量，浅色深色各一套
+- **配色 / 字号 / 断点** → `src/index.css` 的 `@theme` 里，深色主题在下方覆盖变量
 - **首屏大字** → `Hero.tsx` 里的 `JAVA` / `神秘高手` 两行；字号由 `--fs-hero` 控制，随视口宽度缩放
 
 ## 部署
@@ -98,15 +103,24 @@ pnpm lint
 - DNS：`kotlinhero.tech` / `www.kotlinhero.tech` 的 CNAME 都指向该 Tunnel，Cloudflare 代理
 - `www` 在 Caddy 里 301 到裸域，路径和查询参数保留
 
-日常发布只需要一条命令（本机需要能 `ssh vps70`）：
+### 自动发布
+
+推到 `main` 即自动上线（也可在 Actions 页面手动 `workflow_dispatch`）：
+
+1. GitHub Actions 安装依赖、`pnpm lint`、`pnpm build`；
+2. 把 `dist/` 打成 tar.gz，通过 SSH 发给服务器上的受限账号 `deployer`；
+3. 服务器端是 OpenSSH 强制命令 `/opt/kotlinhero-home/ci-deploy.sh`：只接收压缩包、解压到 `/opt/kotlinhero-home/dist`、清掉已不再引用的旧 hash 资源，不提供交互 shell；
+4. 最后对 `https://kotlinhero.tech/` 做健康检查。
+
+仓库需要这四个 Actions secret（已配置，值不落库）：`SSH_HOST`、`SSH_USER`、`SSH_PRIVATE_KEY`、`SSH_KNOWN_HOSTS`。私钥对应的公钥在服务器 `/home/deployer/.ssh/authorized_keys`，并用 `restrict,command=...` 限制了可用操作。
+
+### 手动兜底
+
+服务器异常或想跳过 CI 时，本机可以直连 root 发布：
 
 ```bash
-pnpm deploy       # 构建 + 上传 dist + 健康检查
+pnpm deploy       # 构建 + 上传 dist + 健康检查（需要能 ssh vps70）
 ```
-
-### GitHub Pages（可选）
-
-仓库里也保留了 Pages workflow：推到 `main` 后在 Settings → Pages 选 GitHub Actions 即可发布到 `https://<user>.github.io/kotlinhero-home/`。`base: './'` 让同一份产物既能放子路径，也能放根域。
 
 ## 字体许可
 
