@@ -115,7 +115,7 @@ pnpm deploy       # 构建 + 上传 dist + 健康检查
 
 ## 待补充 / 待确认
 
-- [ ] `index.html` 的 `og:url` 与 `og:image`（建议补一张 1200×630 的 `public/og.png`）
+- [ ] `og:image`：补一张 1200×630 的 `public/og.png` 并在 `index.html` 声明（`og:url` 已指向线上地址）
 - [ ] 联系邮箱（目前只有 GitHub）；需要的话在 `profile.ts` 里加字段并在 `Contact.tsx` 展示
 - [ ] 「教育」来自旧账号 XuZheng0912 的 profile README，确认是否保留
 - [ ] 项目与 Skills 的描述取材自各仓库 README，措辞可以按自己的说法再改
