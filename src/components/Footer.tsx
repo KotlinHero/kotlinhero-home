@@ -10,6 +10,16 @@ export function Footer() {
           © {YEAR} {profile.handle} · {profile.name}
         </p>
         <p>Vite + React + Tailwind 手写，没有 UI 组件库</p>
+        <p>
+          <a
+            className="border-b border-transparent transition-colors hover:border-accent hover:text-ink"
+            href={profile.links.siteRepo}
+            target="_blank"
+            rel="noreferrer"
+          >
+            本站源码 ↗
+          </a>
+        </p>
       </div>
     </footer>
   )

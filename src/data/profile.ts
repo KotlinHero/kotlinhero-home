@@ -21,6 +21,8 @@ export const profile = {
   ],
   links: {
     github: 'https://github.com/KotlinHero',
+    /** 本主页的源码仓库 */
+    siteRepo: 'https://github.com/KotlinHero/kotlinhero-home',
     avatar: avatarUrl,
   },
   publicRepos: 22,
