@@ -15,7 +15,7 @@ export function keepTerms(text: string, terms: string[]): ReactNode[] {
 
   return text.split(pattern).map((part, index) =>
     terms.includes(part) ? (
-      <span className="nowrap" key={index}>
+      <span className="whitespace-nowrap" key={index}>
         {part}
       </span>
     ) : (

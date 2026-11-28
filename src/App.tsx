@@ -9,7 +9,10 @@ import { Skills } from './components/Skills'
 function App() {
   return (
     <>
-      <a className="skip-link" href="#main">
+      <a
+        className="fixed top-3 left-3 z-[100] -translate-y-[160%] bg-ink px-[0.85rem] py-2 font-mono text-meta text-paper transition-transform focus-visible:translate-y-0"
+        href="#main"
+      >
         跳到主要内容
       </a>
       <Header />

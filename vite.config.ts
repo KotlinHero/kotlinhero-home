@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -5,5 +6,5 @@ import { defineConfig } from 'vite'
 // 如果以后接入单页路由，需要改成部署域名对应的绝对路径。
 export default defineConfig({
   base: './',
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
 })

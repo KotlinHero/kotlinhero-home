@@ -29,15 +29,16 @@ KotlinHero 的个人主页 —— 一份「工程师档案」风格的单页站�
 - **对齐**：全页只有两条竖向锚线——容器左缘（编号、正文、细线）和编号沟槽之后的内容缘（区块标题、项目标题、引言），1440 下分别是 100px 和 188px。
 - **动效**：首屏两行字逐行升起，行悬停时标题右移、底色变淡紫、箭头指向外链；`prefers-reduced-motion` 下全部关闭。
 - **主题**：默认跟随系统，可手动切换并记住选择；首屏前用内联脚本定好主题，不闪白。
+- **样式系统**：Tailwind CSS v4，设计 token 写在 `src/index.css` 的 `@theme` 里（颜色、字号、断点、首屏动画）。深色主题只覆盖 CSS 变量，工具类不动；组件用工具类拼装，CSS 里只保留字体、基础 reset、键盘焦点和 reduced-motion 规则。
 
 ## 技术栈
 
 | 用途 | 选择 |
 | --- | --- |
-| 构建 | Vite 8 |
+| 构建 | Vite 8 + `@tailwindcss/vite` |
 | UI | React 19 |
 | 语言 | TypeScript 7（strict） |
-| 样式 | 原生 CSS + CSS 变量（无 Tailwind） |
+| 样式 | Tailwind CSS v4（CSS-first 配置，`@theme` 定义 token） |
 | Lint | Oxlint（Vite 模板自带） |
 | 部署 | GitHub Actions → GitHub Pages |
 
@@ -63,7 +64,7 @@ pnpm lint
 ├── src/
 │   ├── main.tsx
 │   ├── App.tsx                 # 页面骨架
-│   ├── index.css               # 设计变量、字体、全部样式
+│   ├── index.css               # Tailwind 入口：@theme token、字体、基础样式
 │   ├── assets/
 │   │   ├── avatar.png          # 本地头像（不走第三方 CDN）
 │   │   └── fonts/              # Space Grotesk / JetBrains Mono 子集 + OFL 许可证
@@ -93,8 +94,9 @@ pnpm lint
 
 - 线上地址：<https://kotlinhero.tech/>
 - 静态文件：服务器 `/opt/kotlinhero-home/dist`，由 `caddy:2-alpine` 容器在 Docker 网络内提供，不映射公网端口
-- 入口：复用已有 Cloudflare Tunnel `opengym`（`/opt/opengym/cloudflared/config.yml` 中 `kotlinhero.tech -> http://kotlinhero-web:80`）
-- DNS：`kotlinhero.tech` 的 CNAME 指向该 Tunnel，Cloudflare 代理
+- 入口：复用已有 Cloudflare Tunnel `opengym`（`/opt/opengym/cloudflared/config.yml` 中 `kotlinhero.tech` 和 `www.kotlinhero.tech` 都指向 `http://kotlinhero-web:80`）
+- DNS：`kotlinhero.tech` / `www.kotlinhero.tech` 的 CNAME 都指向该 Tunnel，Cloudflare 代理
+- `www` 在 Caddy 里 301 到裸域，路径和查询参数保留
 
 日常发布只需要一条命令（本机需要能 `ssh vps70`）：
 
