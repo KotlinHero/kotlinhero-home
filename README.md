@@ -89,18 +89,22 @@ pnpm lint
 
 ## 部署
 
-### GitHub Pages（已配好）
+站点已经部署在 VPS 上，通过 Cloudflare Tunnel 提供公网访问（JD Cloud 不允许未备案域名直连 80/443，所以不走裸端口）：
 
-1. 推到 GitHub 的 `main` 分支；
-2. 仓库 Settings → Pages → Source 选 **GitHub Actions**；
-3. workflow 会自动构建并发布到 `https://<user>.github.io/kotlinhero-home/`。
+- 线上地址：<https://kotlinhero.tech/>
+- 静态文件：服务器 `/opt/kotlinhero-home/dist`，由 `caddy:2-alpine` 容器在 Docker 网络内提供，不映射公网端口
+- 入口：复用已有 Cloudflare Tunnel `opengym`（`/opt/opengym/cloudflared/config.yml` 中 `kotlinhero.tech -> http://kotlinhero-web:80`）
+- DNS：`kotlinhero.tech` 的 CNAME 指向该 Tunnel，Cloudflare 代理
 
-`vite.config.ts` 里 `base: './'` 让产物可以放在任意子路径下，不需要按仓库名改配置。
-如果以后要自定义域名或加单页路由，再把它改成 `'/' ` 或对应绝对路径。
+日常发布只需要一条命令（本机需要能 `ssh vps70`）：
 
-### 其他平台
+```bash
+pnpm deploy       # 构建 + 上传 dist + 健康检查
+```
 
-`pnpm build` 之后把 `dist/` 传到任意静态托管（Cloudflare Pages / Netlify / Vercel / 对象存储）即可，不需要 Node 运行时。
+### GitHub Pages（可选）
+
+仓库里也保留了 Pages workflow：推到 `main` 后在 Settings → Pages 选 GitHub Actions 即可发布到 `https://<user>.github.io/kotlinhero-home/`。`base: './'` 让同一份产物既能放子路径，也能放根域。
 
 ## 字体许可
 
