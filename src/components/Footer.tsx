@@ -9,10 +9,10 @@ export function Footer() {
         <p>
           © {YEAR} {profile.handle} · {profile.name}
         </p>
+        <p>Vite + React 手写，没有模板引擎</p>
         <p>
-          用 Vite + React + TypeScript 手写，没有模板引擎。
-          <a className="text-link" href={profile.links.siteRepo} target="_blank" rel="noreferrer">
-            本站源码
+          <a href={profile.links.siteRepo} target="_blank" rel="noreferrer">
+            本站源码 ↗
           </a>
         </p>
       </div>

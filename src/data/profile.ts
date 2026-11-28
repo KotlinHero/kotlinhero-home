@@ -1,6 +1,8 @@
 // 个人信息都集中在这里，改文案不用动组件。
 // 注：education 来自旧账号 XuZheng0912 的 profile README，其余来自 github.com/KotlinHero。
 
+import avatarUrl from '../assets/avatar.png'
+
 export type Language = {
   name: string
   color: string
@@ -21,9 +23,12 @@ export const profile = {
     github: 'https://github.com/KotlinHero',
     /** 本主页的源码仓库，推到 GitHub 后即可用 */
     siteRepo: 'https://github.com/KotlinHero/kotlinhero-home',
-    avatar: 'https://avatars.githubusercontent.com/u/60975932?v=4',
+    avatar: avatarUrl,
   },
   publicRepos: 22,
+  /** GitHub 账号创建年份 */
+  since: 2020,
+  coordinates: '30.27°N 120.15°E',
   languages: [
     { name: 'Java', color: '#b07219' },
     { name: 'Kotlin', color: '#a97bff' },

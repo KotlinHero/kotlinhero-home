@@ -1,19 +1,34 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Java神秘高手 · KotlinHero — Java / Kotlin 工程师</title>
+    <title>KotlinHero — Java 神秘高手 / 工程师档案</title>
     <meta
       name="description"
-      content="KotlinHero 的个人主页：Java / Kotlin 工程师，维护 Spring Boot 多模块模板、Kotlin Multiplatform 桌面工具，以及一整套给 AI Agent 用的 Skills。"
+      content="KotlinHero（Java神秘高手）的个人主页：Java / Kotlin 工程师，维护 Spring Boot 多模块模板、Kotlin Multiplatform 桌面工具，以及 12 个给 AI Agent 用的 Skills。"
     />
     <meta name="author" content="KotlinHero" />
-    <meta name="theme-color" content="#08090d" />
+    <meta name="theme-color" content="#f2efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/src/assets/fonts/space-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/src/assets/fonts/jetbrains-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Java神秘高手 · KotlinHero" />
+    <meta property="og:title" content="KotlinHero — Java 神秘高手" />
     <meta
       property="og:description"
       content="Java / Kotlin 工程师。做 Spring Boot 模板、Compose 桌面工具，也写给 AI Agent 读的工程文档。"
@@ -31,7 +46,7 @@
           document.documentElement.dataset.theme =
             stored === 'light' || stored === 'dark' ? stored : prefersLight ? 'light' : 'dark'
         } catch (error) {
-          /* 忽略：localStorage 不可用时保持默认深色 */
+          /* 忽略：localStorage 不可用时保持默认浅色 */
         }
       })()
     </script>
