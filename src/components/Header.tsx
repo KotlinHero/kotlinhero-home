@@ -6,9 +6,8 @@ import { MoonIcon, SunIcon } from './Icons'
 const NAV = [
   { id: 'top', num: '00', label: '首页' },
   { id: 'projects', num: '01', label: '项目' },
-  { id: 'skills', num: '02', label: '技能' },
-  { id: 'about', num: '03', label: '关于' },
-  { id: 'contact', num: '04', label: '联系' },
+  { id: 'about', num: '02', label: '关于' },
+  { id: 'contact', num: '03', label: '联系' },
 ] as const
 
 const SECTION_IDS = NAV.map((item) => item.id)

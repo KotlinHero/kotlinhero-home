@@ -5,14 +5,14 @@ import { keepTerms } from '../lib/keepTerms'
 const ABOUT_TERMS = [
   'Spring Boot',
   'Kotlin Multiplatform',
-  'Agent Skills',
   'Compose',
   'Gradle',
   'Kotlin',
+  'Go',
+  'ssh -R',
+  '内网隧道门户',
   '开箱即用',
   '多模块模板',
-  '按需加载',
-  '蒸馏成',
 ]
 
 const factLabel = 'font-mono text-meta tracking-[0.06em] text-ink-2 uppercase'
@@ -27,7 +27,7 @@ export function About() {
     >
       <div className="container-page">
         <header className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-baseline gap-8 border-b border-rule-strong pb-[1.1rem] max-md:grid-cols-[2.5rem_minmax(0,1fr)] max-md:gap-4">
-          <span className="font-mono text-meta tracking-[0.08em] text-accent">03</span>
+          <span className="font-mono text-meta tracking-[0.08em] text-accent">02</span>
           <h2 id="about-title" className="text-h2 font-semibold tracking-[-0.03em] text-balance">
             关于
           </h2>
