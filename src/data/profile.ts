@@ -1,5 +1,5 @@
 // 个人信息都集中在这里，改文案不用动组件。
-// 注：education 来自旧账号 XuZheng0912 的 profile README，其余来自 github.com/KotlinHero。
+// 简历里的内容只保留脱敏后的部分：公司用泛化称呼；手机号、生日、政治面貌、客户名都不进仓库。
 
 import avatarUrl from '../assets/avatar.png'
 
@@ -11,13 +11,12 @@ export type Language = {
 export const profile = {
   name: 'Java神秘高手',
   handle: 'KotlinHero',
-  role: 'Java / Kotlin / Go 工程师',
+  role: 'Java / Kotlin 工程师 · 工业互联网',
   location: '中国 · 杭州',
-  education: '扬州大学 · 软件工程',
   tagline: '写 Java、Kotlin 和 Go，也写给 AI Agent 读的工程文档。',
   intro: [
-    '后端和桌面端都做：日常在 Spring Boot、Kotlin Multiplatform、Compose 和 Gradle 之间切换，最近用 Go 把内网系统搬到了公网。',
-    '最近的重点是一套内网隧道门户：门户负责按域名反代、导航和站点管理，agent 跑在内网 Win7 上维持 ssh -R 隧道并自动更新。另一条线是开箱即用的 Spring Boot 多模块模板。',
+    '三年工业互联网平台开发：电力能源行业的 MIS 平台，做过低代码底座、设备管理、数据集成和安全生产 / AI 视觉，交付过多个央国企电力项目。',
+    '写 Java 和 Kotlin，也用 Go 做自托管工具：内网隧道门户、Spring Boot 多模块模板，以及给 AI Agent 读的工程文档。',
   ],
   links: {
     github: 'https://github.com/KotlinHero',
@@ -32,6 +31,10 @@ export const profile = {
   /** GitHub 账号创建年份 */
   since: 2020,
   coordinates: '30.27°N 120.15°E',
+  /** 工龄，关于区的档案事实 */
+  tenure: '3 年',
+  /** 行业方向，关于区的档案事实 */
+  domain: '电力能源 · 工业互联网',
   languages: [
     { name: 'Kotlin', color: '#a97bff' },
     { name: 'Java', color: '#b07219' },

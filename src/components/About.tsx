@@ -1,18 +1,18 @@
 import { profile } from '../data/profile'
+import { stack } from '../data/stack'
 import { keepTerms } from '../lib/keepTerms'
 
 /** 简介里不希望被拆开的词。 */
 const ABOUT_TERMS = [
+  '工业互联网',
   'Spring Boot',
-  'Kotlin Multiplatform',
-  'Compose',
-  'Gradle',
   'Kotlin',
   'Go',
-  'ssh -R',
+  'MIS',
+  'AI 视觉',
   '内网隧道门户',
-  '开箱即用',
   '多模块模板',
+  'AI Agent',
 ]
 
 const factLabel = 'font-mono text-meta tracking-[0.06em] text-ink-2 uppercase'
@@ -27,7 +27,7 @@ export function About() {
     >
       <div className="container-page">
         <header className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-baseline gap-8 border-b border-rule-strong pb-[1.1rem] max-md:grid-cols-[2.5rem_minmax(0,1fr)] max-md:gap-4">
-          <span className="font-mono text-meta tracking-[0.08em] text-accent">02</span>
+          <span className="font-mono text-meta tracking-[0.08em] text-accent">03</span>
           <h2 id="about-title" className="text-h2 font-semibold tracking-[-0.03em] text-balance">
             关于
           </h2>
@@ -77,8 +77,12 @@ export function About() {
                 <dd className={factValue}>{profile.location}</dd>
               </div>
               <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border-b border-rule py-[0.8rem]">
-                <dt className={factLabel}>教育</dt>
-                <dd className={factValue}>{profile.education}</dd>
+                <dt className={factLabel}>工龄</dt>
+                <dd className={factValue}>{profile.tenure}</dd>
+              </div>
+              <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border-b border-rule py-[0.8rem]">
+                <dt className={factLabel}>领域</dt>
+                <dd className={factValue}>{profile.domain}</dd>
               </div>
               <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border-b border-rule py-[0.8rem]">
                 <dt className={factLabel}>常用语言</dt>
@@ -101,6 +105,33 @@ export function About() {
               </div>
             </dl>
           </div>
+        </div>
+
+        <div className="mt-[clamp(2rem,4vw,3rem)]">
+          <div className="flex items-baseline justify-between gap-4 border-b border-rule-strong pb-[0.8rem]">
+            <h3 className="text-h3 font-semibold tracking-[-0.02em]">技术栈</h3>
+            <span className="font-mono text-meta tracking-[0.06em] text-ink-2 uppercase">Stack</span>
+          </div>
+          <dl>
+            {stack.map((group) => (
+              <div
+                className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-b border-rule py-[0.8rem] max-md:grid-cols-[5.5rem_minmax(0,1fr)]"
+                key={group.title}
+              >
+                <dt className={factLabel}>{group.title}</dt>
+                <dd className={factValue + ' flex flex-wrap gap-x-[0.9rem] gap-y-[0.2rem]'}>
+                  {group.items.map((item) => (
+                    <span
+                      className="after:ml-[0.9rem] after:text-ink-3 after:content-['·'] last:after:content-none"
+                      key={item}
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
