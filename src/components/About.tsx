@@ -1,5 +1,4 @@
 import { profile } from '../data/profile'
-import { stack } from '../data/stack'
 import { keepTerms } from '../lib/keepTerms'
 
 /** 简介里不希望被拆开的词。 */
@@ -17,17 +16,15 @@ const ABOUT_TERMS = [
 
 const factLabel = 'font-mono text-meta tracking-[0.06em] text-ink-2 uppercase'
 const factValue = 'text-small leading-[1.6]'
+const contactLink =
+  'inline-flex items-baseline gap-2 border-b border-invert-rule font-mono text-small tracking-[0.03em] transition-colors hover:border-accent hover:text-accent'
 
 export function About() {
   return (
-    <section
-      id="about"
-      className="scroll-mt-18 py-[var(--section-y)] max-sm:py-16"
-      aria-labelledby="about-title"
-    >
-      <div className="container-page">
+    <section id="about" className="scroll-mt-18" aria-labelledby="about-title">
+      <div className="container-page pt-[var(--section-y)] pb-[clamp(2.5rem,5vw,4rem)]">
         <header className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-baseline gap-8 border-b border-rule-strong pb-[1.1rem] max-md:grid-cols-[2.5rem_minmax(0,1fr)] max-md:gap-4">
-          <span className="font-mono text-meta tracking-[0.08em] text-accent">03</span>
+          <span className="font-mono text-meta tracking-[0.08em] text-accent">04</span>
           <h2 id="about-title" className="text-h2 font-semibold tracking-[-0.03em] text-balance">
             关于
           </h2>
@@ -106,32 +103,47 @@ export function About() {
             </dl>
           </div>
         </div>
+      </div>
 
-        <div className="mt-[clamp(2rem,4vw,3rem)]">
-          <div className="flex items-baseline justify-between gap-4 border-b border-rule-strong pb-[0.8rem]">
-            <h3 className="text-h3 font-semibold tracking-[-0.02em]">技术栈</h3>
-            <span className="font-mono text-meta tracking-[0.06em] text-ink-2 uppercase">Stack</span>
+      <div className="bg-invert py-[clamp(4rem,9vw,7rem)] text-invert-text">
+        <div className="container-page">
+          <div className="flex justify-between gap-4 border-b border-invert-rule pb-4 font-mono text-meta tracking-[0.08em] text-invert-muted uppercase">
+            <span>联系</span>
+            <span>Contact</span>
           </div>
-          <dl>
-            {stack.map((group) => (
-              <div
-                className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-b border-rule py-[0.8rem] max-md:grid-cols-[5.5rem_minmax(0,1fr)]"
-                key={group.title}
+
+          <h2
+            id="contact-title"
+            className="mt-[clamp(1.5rem,4vw,2.5rem)] text-[clamp(3rem,9vw,7.5rem)] leading-[0.95] font-semibold tracking-[-0.035em]"
+          >
+            聊聊。
+          </h2>
+
+          <div className="mt-[clamp(1.5rem,3vw,2.25rem)] grid grid-cols-[minmax(0,1fr)_auto] items-end gap-8 max-lg:grid-cols-1">
+            <p className="max-w-[44ch] text-body leading-[1.75] text-invert-muted text-pretty">
+              有想法，或者想一起写点东西？我平时在 GitHub 上最活跃：提{' '}issue、开 discussion，
+              或者直接提{' '}PR 都能找到我。
+            </p>
+            <div className="flex flex-col items-start gap-[0.4rem]">
+              <a className={contactLink} href={profile.links.github} target="_blank" rel="noreferrer">
+                <span>github.com/{profile.handle}</span>
+                <span className="text-[0.95rem]" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+              <a
+                className={contactLink}
+                href={profile.links.github + '?tab=repositories'}
+                target="_blank"
+                rel="noreferrer"
               >
-                <dt className={factLabel}>{group.title}</dt>
-                <dd className={factValue + ' flex flex-wrap gap-x-[0.9rem] gap-y-[0.2rem]'}>
-                  {group.items.map((item) => (
-                    <span
-                      className="after:ml-[0.9rem] after:text-ink-3 after:content-['·'] last:after:content-none"
-                      key={item}
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
+                <span>全部仓库</span>
+                <span className="text-[0.95rem]" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

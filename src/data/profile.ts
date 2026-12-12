@@ -24,10 +24,6 @@ export const profile = {
     siteRepo: 'https://github.com/KotlinHero/kotlinhero-home',
     avatar: avatarUrl,
   },
-  /** GitHub 上的公开仓库数 */
-  publicRepos: 9,
-  /** 没进项目清单的公开仓库，用在项目区底部 */
-  unlistedNote: '本主页源码、mihon fork 和旧账号配置仓库',
   /** GitHub 账号创建年份 */
   since: 2020,
   coordinates: '30.27°N 120.15°E',
@@ -35,6 +31,8 @@ export const profile = {
   tenure: '3 年',
   /** 行业方向，关于区的档案事实 */
   domain: '电力能源 · 工业互联网',
+  /** 首屏右下角的定位信息 */
+  heroMeta: '3 年 · 工业互联网',
   languages: [
     { name: 'Kotlin', color: '#a97bff' },
     { name: 'Java', color: '#b07219' },

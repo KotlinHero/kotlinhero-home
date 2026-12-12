@@ -11,7 +11,7 @@ export function Experience() {
     >
       <div className="container-page">
         <header className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-baseline gap-8 border-b border-rule-strong pb-[1.1rem] max-md:grid-cols-[2.5rem_minmax(0,1fr)] max-md:gap-4">
-          <span className="font-mono text-meta tracking-[0.08em] text-accent">02</span>
+          <span className="font-mono text-meta tracking-[0.08em] text-accent">01</span>
           <h2 id="experience-title" className="text-h2 font-semibold tracking-[-0.03em] text-balance">
             经历
           </h2>
@@ -27,8 +27,9 @@ export function Experience() {
         <ol className="mt-7 border-t border-rule-strong">
           {experience.map((item, index) => (
             <li
-              className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-[clamp(1rem,2.5vw,2rem)] border-b border-rule py-[clamp(1.15rem,2.4vw,1.75rem)] max-md:grid-cols-[2.5rem_minmax(0,1fr)] max-md:gap-[0.9rem]"
-              key={item.org + item.period}
+              className="grid scroll-mt-24 grid-cols-[3.5rem_minmax(0,1fr)] gap-[clamp(1rem,2.5vw,2rem)] border-b border-rule py-[clamp(1.15rem,2.4vw,1.75rem)] max-md:grid-cols-[2.5rem_minmax(0,1fr)] max-md:gap-[0.9rem]"
+              id={item.id}
+              key={item.id}
             >
               <span className="font-mono text-meta tracking-[0.06em] text-ink-3">{pad(index + 1)}</span>
               <div className="min-w-0">
@@ -56,6 +57,11 @@ export function Experience() {
                       </li>
                     ))}
                   </ul>
+                ) : null}
+                {item.keywords?.length ? (
+                  <p className="mt-3 font-mono text-meta tracking-[0.03em] text-ink-2">
+                    {item.keywords.join(' · ')}
+                  </p>
                 ) : null}
               </div>
             </li>
