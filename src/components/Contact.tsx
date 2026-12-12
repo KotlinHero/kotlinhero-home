@@ -12,7 +12,7 @@ export function Contact() {
     >
       <div className="container-page">
         <div className="flex justify-between gap-4 border-b border-invert-rule pb-4 font-mono text-meta tracking-[0.08em] text-invert-muted uppercase">
-          <span>04 / 联系</span>
+          <span>03 / 联系</span>
           <span>Contact</span>
         </div>
 

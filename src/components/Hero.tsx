@@ -1,5 +1,4 @@
 import { profile } from '../data/profile'
-import { skillCount } from '../data/skills'
 import { keepTerms } from '../lib/keepTerms'
 
 const stackLine = profile.languages.map((language) => language.name).join(' · ')
@@ -61,9 +60,7 @@ export function Hero() {
 
         <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 pt-4 pb-[1.15rem] font-mono text-meta tracking-[0.06em] text-ink-2 uppercase max-md:text-[0.6875rem]">
           <span>{stackLine}</span>
-          <span>
-            {profile.publicRepos} repos / {skillCount} skills
-          </span>
+          <span>{profile.publicRepos} repos</span>
         </div>
       </div>
     </section>

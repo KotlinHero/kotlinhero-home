@@ -1,4 +1,4 @@
-export type ProjectCategory = '模板' | '桌面应用' | '服务端'
+export type ProjectCategory = '内网工具' | '模板' | '桌面应用'
 
 export type Project = {
   /** 仓库名，同时用来拼 GitHub 链接 */
@@ -12,7 +12,28 @@ export type Project = {
 }
 
 // 精选项目，内容取自各仓库的 README / 简介。新增项目：往数组里加一项即可。
+// 顺序即档案编号，最近在做的排前面；只收公开、访客点得开的仓库。
 export const projects: Project[] = [
+  {
+    repo: 'intranet-portal',
+    title: '内网门户 · intranet-portal',
+    description:
+      '把内网系统按域名发布出去的门户：Go 单二进制做反向代理、导航页和站点管理，隧道由内网机器用 ssh -R 打进回环端口；站点在线状态、端口自动分配和 agent 自动更新都收在同一处。',
+    category: '内网工具',
+    language: 'Go',
+    languageColor: '#00add8',
+    tags: ['Go', 'SSH 反向隧道', '自托管', '单二进制'],
+  },
+  {
+    repo: 'intranet-agent',
+    title: '内网 agent · intranet-agent',
+    description:
+      '跑在内网 Win7 机器上的常驻 agent：从门户拉期望状态，用进程内 SSH 维护多条远程转发，心跳保活、失败退避重连；单文件、零运行时依赖，带自动更新和回滚。',
+    category: '内网工具',
+    language: 'Go',
+    languageColor: '#00add8',
+    tags: ['Go', 'Windows 7', '隧道调和', '自动更新'],
+  },
   {
     repo: 'springboot-gradle-multi-module-template-kt',
     title: 'Spring Boot 多模块模板 · Kotlin',
@@ -53,26 +74,6 @@ export const projects: Project[] = [
     languageColor: '#178600',
     tags: ['WPF', '.NET 8', '桌面自动化'],
   },
-  {
-    repo: 'simple-ssh-tunnel-manager',
-    title: 'SSH Tunnel Manager',
-    description:
-      '基于 customtkinter 的 SSH 反向隧道管理器：可视化配置跳板机，通过 ssh -NR 建立隧道，心跳保活、断线自动重连，兼容到 Windows 7。',
-    category: '桌面应用',
-    language: 'Python',
-    languageColor: '#3572a5',
-    tags: ['Python', 'customtkinter', 'SSH'],
-  },
-  {
-    repo: 'onebot11-server',
-    title: 'onebot11-server',
-    description:
-      '基于 Kotlin 与 Gradle 多模块搭建的 OneBot 11 服务端，为社群提供 QQ 机器人能力。',
-    category: '服务端',
-    language: 'Kotlin',
-    languageColor: '#a97bff',
-    tags: ['Kotlin', 'OneBot 11', 'QQ Bot'],
-  },
 ]
 
-export const projectCategories: Array<ProjectCategory | '全部'> = ['全部', '模板', '桌面应用', '服务端']
+export const projectCategories: Array<ProjectCategory | '全部'> = ['全部', '内网工具', '模板', '桌面应用']

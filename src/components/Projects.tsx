@@ -39,7 +39,7 @@ export function Projects() {
         </header>
 
         <p className="mt-[1.1rem] ml-[5.5rem] max-w-[52ch] text-body leading-[1.75] text-ink-2 text-pretty max-md:ml-14">
-          模板、桌面工具和一点服务端。每个仓库都能直接 clone 下来跑，README 里写清了怎么用。
+          模板、桌面工具，和一套把内网系统发布出去的门户。每个仓库都能直接 clone 下来跑，README 里写清了怎么用。
         </p>
 
         <div
@@ -121,7 +121,7 @@ export function Projects() {
 
         {unlisted > 0 && filter === '全部' ? (
           <p className="mt-6 font-mono text-meta tracking-[0.03em] text-ink-2">
-            全部 {profile.publicRepos} 个仓库里还有 {unlisted} 个没列出来，去{' '}
+            全部 {profile.publicRepos} 个公开仓库，这里挑了 {projects.length} 个；其余是{profile.unlistedNote}，去{' '}
             <a
               className="border-b border-rule-strong text-ink transition-colors hover:border-accent hover:text-accent"
               href={profile.links.github + '?tab=repositories'}
