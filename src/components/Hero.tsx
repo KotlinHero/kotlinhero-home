@@ -46,9 +46,9 @@ export function Hero() {
           </div>
           <a
             className="group inline-flex items-baseline gap-[0.6rem] border-b-2 border-ink pb-1 font-mono text-[1.0625rem] tracking-[0.02em] whitespace-nowrap text-ink transition-colors hover:border-accent hover:text-accent"
-            href="#projects"
+            href="#experience"
           >
-            查看项目{' '}
+            查看经历{' '}
             <span
               className="inline-block transition-transform group-hover:translate-x-1"
               aria-hidden="true"
@@ -60,7 +60,7 @@ export function Hero() {
 
         <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 pt-4 pb-[1.15rem] font-mono text-meta tracking-[0.06em] text-ink-2 uppercase max-md:text-[0.6875rem]">
           <span>{stackLine}</span>
-          <span>{profile.publicRepos} repos</span>
+          <span>{profile.heroMeta}</span>
         </div>
       </div>
     </section>

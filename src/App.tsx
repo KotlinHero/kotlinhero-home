@@ -1,10 +1,10 @@
 import { About } from './components/About'
-import { Contact } from './components/Contact'
+import { Capabilities } from './components/Capabilities'
 import { Experience } from './components/Experience'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
-import { Projects } from './components/Projects'
+import { Works } from './components/Works'
 
 function App() {
   return (
@@ -18,10 +18,10 @@ function App() {
       <Header />
       <main id="main">
         <Hero />
-        <Projects />
         <Experience />
+        <Capabilities />
+        <Works />
         <About />
-        <Contact />
       </main>
       <Footer />
     </>

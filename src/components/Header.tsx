@@ -5,10 +5,10 @@ import { MoonIcon, SunIcon } from './Icons'
 
 const NAV = [
   { id: 'top', num: '00', label: '首页' },
-  { id: 'projects', num: '01', label: '项目' },
-  { id: 'experience', num: '02', label: '经历' },
-  { id: 'about', num: '03', label: '关于' },
-  { id: 'contact', num: '04', label: '联系' },
+  { id: 'experience', num: '01', label: '经历' },
+  { id: 'capabilities', num: '02', label: '能力' },
+  { id: 'works', num: '03', label: '作品' },
+  { id: 'about', num: '04', label: '关于' },
 ] as const
 
 const SECTION_IDS = NAV.map((item) => item.id)
